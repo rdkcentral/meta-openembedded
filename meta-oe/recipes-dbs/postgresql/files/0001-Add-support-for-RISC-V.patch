@@ -9,11 +9,11 @@ extending the existing aarch64 macro works.
  src/include/storage/s_lock.h | 5 +++--
  1 file changed, 3 insertions(+), 2 deletions(-)
 
-Index: postgresql-12.16/src/include/storage/s_lock.h
-===================================================================
---- postgresql-12.16.orig/src/include/storage/s_lock.h
-+++ postgresql-12.16/src/include/storage/s_lock.h
-@@ -317,11 +317,12 @@ tas(volatile slock_t *lock)
+diff --git a/src/include/storage/s_lock.h b/src/include/storage/s_lock.h
+index 3fe29ce..7cd578f 100644
+--- a/src/include/storage/s_lock.h
++++ b/src/include/storage/s_lock.h
+@@ -316,11 +316,12 @@ tas(volatile slock_t *lock)
  
  /*
   * On ARM and ARM64, we use __sync_lock_test_and_set(int *, int) if available.
@@ -27,7 +27,7 @@ Index: postgresql-12.16/src/include/storage/s_lock.h
  #ifdef HAVE_GCC__SYNC_INT32_TAS
  #define HAS_TEST_AND_SET
  
-@@ -338,7 +339,7 @@ tas(volatile slock_t *lock)
+@@ -337,7 +338,7 @@ tas(volatile slock_t *lock)
  #define S_UNLOCK(lock) __sync_lock_release(lock)
  
  #endif	 /* HAVE_GCC__SYNC_INT32_TAS */
@@ -36,3 +36,6 @@ Index: postgresql-12.16/src/include/storage/s_lock.h
  
  
  /* S/390 and S/390x Linux (32- and 64-bit zSeries) */
+-- 
+2.9.3
+
