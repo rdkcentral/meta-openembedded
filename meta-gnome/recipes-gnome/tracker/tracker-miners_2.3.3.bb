@@ -24,7 +24,7 @@ REQUIRED_DISTRO_FEATURES = "gobject-introspection-data"
 UNKNOWN_CONFIGURE_WHITELIST_append = " introspection"
 
 PACKAGECONFIG ??= " \
-    ${@bb.utils.contains("LICENSE_FLAGS_WHITELIST", "commercial", "ffmpeg", "", d)} \
+    ffmpeg \
     flac \
     gexiv2 \
     gstreamer \
@@ -59,10 +59,6 @@ PACKAGECONFIG[upower]     = ",,upower"
 PACKAGECONFIG[libseccomp] = ",,libseccomp"
 # not yet in meta-gnome
 PACKAGECONFIG[rss]        = "-Dminer_rss=true,-Dminer_rss=false,libgrss"
-
-EXTRA_OEMESON += " \
-    -Dsystemd_user_services=${systemd_user_unitdir} \
-"
 
 FILES_${PN} += " \
     ${datadir}/dbus-1 \

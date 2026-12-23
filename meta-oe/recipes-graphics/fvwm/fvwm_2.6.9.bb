@@ -32,7 +32,7 @@ DEPENDS = " \
 "
 
 SRC_URI = " \
-    git://github.com/fvwmorg/fvwm.git;protocol=https;branch=master \
+    git://github.com/fvwmorg/fvwm.git;protocol=https \
     file://0001-Fix-compilation-for-disabled-gnome.patch \
 "
 
@@ -82,17 +82,12 @@ do_install_append() {
 
     install -d -m 0755 ${D}/${datadir}/fvwm
     touch ${D}/${datadir}/fvwm/ConfigFvwmDefaults
-    sed -i -e 's:${STAGING_BINDIR_NATIVE}/perl-native/perl:${USRBINPATH}/env perl:g' ${D}${bindir}/fvwm-*
-    sed -i -e 's:${STAGING_BINDIR_NATIVE}/perl-native/perl:${USRBINPATH}/env perl:g' ${D}${libexecdir}/fvwm/*/Fvwm*
-    sed -i -e 's:${STAGING_BINDIR_NATIVE}/python3-native/python3:${USRBINPATH}/env python3:g' ${D}${bindir}/fvwm-menu-desktop
 }
 
 # the only needed packages (note: locale packages are automatically generated
 # as well)
 PACKAGES = " \
     ${PN} \
-    ${PN}-extra \
-    ${PN}-doc \
     ${PN}-dbg \
 "
 
@@ -103,20 +98,12 @@ FILES_${PN} = " \
     ${datadir}/fvwm/ConfigFvwmDefaults \
 "
 
-FILES_${PN}-extra = " \
-    ${bindir} \
-    ${libexecdir} \
-    ${sysconfdir}/xdg/fvwm \
-"
-FILES_${PN}-doc = " \
-    ${mandir} \
-    ${datadir}/fvwm \
-"
-
 RDEPENDS_${PN} = " \
     xuser-account \
 "
-RDEPENDS_${PN}-extra += "\
-    perl \
-    python3-core \
+
+# by default a lot of stuff is installed and it's not easy to control what to
+# install, so install everything, but skip the check
+INSANE_SKIP_${PN} = " \
+    installed-vs-shipped \
 "

@@ -13,7 +13,7 @@ SECTION = "net"
 
 DEPENDS = "openssl"
 
-SRC_URI = "git://github.com/open-iscsi/open-isns;branch=master;protocol=https"
+SRC_URI = "git://github.com/open-iscsi/open-isns"
 
 SRCREV = "cfdbcff867ee580a71bc9c18c3a38a6057df0150"
 

@@ -11,7 +11,7 @@ LIC_FILES_CHKSUM = " \
     file://about.html;md5=e5662cbb5f8fd5c9faac526e4077898e \
 "
 
-SRC_URI = "git://github.com/eclipse/paho.mqtt.c;protocol=http;branch=master;protocol=https \
+SRC_URI = "git://github.com/eclipse/paho.mqtt.c;protocol=http \
            file://0001-Fix-bug-of-free-with-musl.patch"
 
 SRCREV = "3148fe2d5f4b87e16266dfe559c0764e16ca0546"
@@ -21,10 +21,6 @@ DEPENDS = "openssl"
 S = "${WORKDIR}/git"
 
 inherit cmake
-
-do_configure_prepend() {
-    sed -i s:\ lib/cmake:\ ${baselib}/cmake:g ${S}/src/CMakeLists.txt
-}
 
 do_install_append() {
     # paho-mqtt installes some thing that we don't want.

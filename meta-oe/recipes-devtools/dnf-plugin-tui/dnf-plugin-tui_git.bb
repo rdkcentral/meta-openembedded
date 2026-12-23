@@ -3,11 +3,11 @@ LICENSE = "GPLv2"
 
 LIC_FILES_CHKSUM = "file://COPYING;md5=b234ee4d69f5fce4486a80fdaf4a4263"
 
-SRC_URI = "git://github.com/ubinux/dnf-plugin-tui.git;branch=master;protocol=https"
+SRC_URI = "git://github.com/ubinux/dnf-plugin-tui.git;branch=master "
 SRCREV = "c5416adeb210154dc4ccc4c3e1c5297d83ebd41e"
 PV = "1.1"
 
-SRC_URI_append_class-target = " file://oe-remote.repo.sample"
+SRC_URI_append_class-target = "file://oe-remote.repo.sample"
 
 inherit distutils3-base
 
